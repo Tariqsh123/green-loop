@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GreenLoop Earth Initiative – Restoring Earth. Enriching Future.</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+
 <style>
   :root {
     --green-dark: #2e522c;
@@ -459,23 +462,84 @@
 
    }
   /* ── TESTIMONIALS ── */
-  .testimonials { background: var(--off-white); }
-  .testimonials-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 24px; max-width: 1000px; margin: 0 auto;
-  }
-  .testimonial-card { background: #fff; border-radius: 16px; padding: 28px; box-shadow: var(--shadow); position: relative; }
-  .testimonial-card::before {
-    content: '"'; font-family: 'Playfair Display', serif;
-    font-size: 72px; color: var(--green-light); line-height: 1;
-    position: absolute; top: 12px; left: 20px; pointer-events: none;
-  }
-  .testimonial-text { font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-bottom: 20px; padding-top: 24px; }
-  .testimonial-author { display: flex; align-items: center; gap: 12px; }
-  .author-avatar { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--green-light); flex-shrink: 0; }
-  .author-avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .author-name { font-size: 14px; font-weight: 700; color: var(--text-dark); }
-  .author-role { font-size: 12px; color: var(--text-light); }
+  .testimonials {
+  background: var(--off-white);
+  padding: 60px 0;
+}
+
+/* ❌ remove grid for slider */
+.testimonials-grid,
+.testimonials-slider {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Slick needs spacing handling like this */
+.testimonials-slider .testimonial-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  position: relative;
+  margin: 10px; /* important for slick gap */
+}
+
+/* Quote icon */
+.testimonial-card::before {
+  content: '"';
+  font-family: 'Playfair Display', serif;
+  font-size: 72px;
+  color: var(--green-light);
+  line-height: 1;
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  pointer-events: none;
+}
+
+/* Text */
+.testimonial-text {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  padding-top: 24px;
+}
+
+/* Author section */
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Avatar */
+.author-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--green-light);
+  flex-shrink: 0;
+}
+
+.author-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text styles */
+.author-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.author-role {
+  font-size: 12px;
+  color: var(--text-light);
+}
 
   /* ── NEWSLETTER ── */
   .newsletter{
@@ -615,8 +679,8 @@
     padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.1);
   }
   .footer-logo { margin-bottom: 14px; }
-  .footer-logo img { height: 80px; width: auto; filter: brightness(100);}
-  .footer-tagline { font-size: 12px; color:  margin-bottom: 14px; font-style: italic; }
+  .footer-logo img { height: 120px; width: auto; filter: brightness(100);}
+  .footer-tagline { font-size: 12px; margin-bottom: 14px; font-style: italic; }
   .footer-brand-desc { font-size: 13px; line-height: 1.7; margin-bottom: 20px; }
   .social-links { display: flex; gap: 10px; }
   .social-links a {
@@ -859,7 +923,7 @@
       </div>
       <div class="project-body">
         <div class="project-title">Green Cover Village</div>
-        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Rajasthan, India</div>
+        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Karachi, Pakistan</div>
         <div class="project-stats">
           <div class="pstat"><img src="https://img.icons8.com/?size=100&id=lITa93ONeJR5&format=png&color=558027" alt="Trees"> 25,450+ Trees</div>
           <div class="pstat"><img src="https://img.icons8.com/?size=100&id=Jg1ZTm6e7riN&format=png&color=558027" alt="Acres"> 325+ Acres</div>
@@ -874,7 +938,7 @@
       </div>
       <div class="project-body">
         <div class="project-title">Water Reuse Initiative</div>
-        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Gujarat, India</div>
+        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Lahore, Pakistan</div>
         <div class="project-stats">
           <div class="pstat"><img src="https://img.icons8.com/?size=100&id=1946&format=png&color=558027" alt="Water"> 2.3M Liters</div>
           <div class="pstat"><img src="https://img.icons8.com/?size=100&id=779&format=png&color=558027" alt="Communities"> 18+ Communities</div>
@@ -889,7 +953,7 @@
       </div>
       <div class="project-body">
         <div class="project-title">Barren Land Revival</div>
-        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Maharashtra, India</div>
+        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Islamabad, Pakistan</div>
         <div class="project-stats">
           <div class="pstat"><img src="https://img.icons8.com/?size=100&id=lITa93ONeJR5&format=png&color=558027" alt="Trees"> 10,500+ Trees</div>
           <div class="pstat"><img src="https://img.icons8.com/?size=100&id=Jg1ZTm6e7riN&format=png&color=558027" alt="Acres"> 260+ Acres</div>
@@ -904,7 +968,7 @@
       </div>
       <div class="project-body">
         <div class="project-title">GreenLoop Cattle &amp; Forest</div>
-        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Madhya Pradesh, India</div>
+        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Faisalabad, Pakistan</div>
         <div class="project-stats">
           <div class="pstat"><img src="https://img.icons8.com/?size=100&id=lITa93ONeJR5&format=png&color=558027" alt="Trees"> 12,000+ Trees</div>
           <div class="pstat"><img src="https://img.icons8.com/?size=100&id=779&format=png&color=558027" alt="Families"> 320+ Families</div>
@@ -1046,39 +1110,132 @@
 <section class="testimonials">
   <h2 class="section-title">What People Say</h2>
   <div class="divider"></div>
-  <div class="testimonials-grid">
-    <div class="testimonial-card fade-up">
-      <div class="testimonial-text">GreenLoop is creating a real impact on the environment. Proud to be a part of this green revolution!</div>
+
+  <div class="testimonials-slider">
+    
+    <div class="testimonial-card">
+      <div class="testimonial-text">
+        GreenLoop is creating a real impact on the environment. Proud to be a part of this green revolution!
+      </div>
       <div class="testimonial-author">
-        <div class="author-avatar"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNfTkosk_XISYGUe8YAUWMrv0kcP5a4YMcVQ&s" alt="Amit Sharma"></div>
+        <div class="author-avatar">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNfTkosk_XISYGUe8YAUWMrv0kcP5a4YMcVQ&s" alt="Amit Sharma">
+        </div>
         <div>
           <div class="author-name">Amit Sharma</div>
           <div class="author-role">Supporter</div>
         </div>
       </div>
     </div>
-    <div class="testimonial-card fade-up" style="transition-delay:.12s">
-      <div class="testimonial-text">I sponsored a tree and now I can see its growth updates. Amazing transparency and initiative!</div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-text">
+        I sponsored a tree and now I can see its growth updates. Amazing transparency and initiative!
+      </div>
       <div class="testimonial-author">
-        <div class="author-avatar"><img src="https://plus.unsplash.com/premium_photo-1687832254672-bf177d8819df?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZmVtYWxlJTIwZmFjZXxlbnwwfHwwfHx8MA%3D%3D" alt="Neha Patel"></div>
+        <div class="author-avatar">
+          <img src="https://plus.unsplash.com/premium_photo-1687832254672-bf177d8819df?auto=format&fit=crop&w=300&q=60" alt="Neha Patel">
+        </div>
         <div>
           <div class="author-name">Neha Patel</div>
           <div class="author-role">Tree Sponsor</div>
         </div>
       </div>
     </div>
-    <div class="testimonial-card fade-up" style="transition-delay:.24s">
-      <div class="testimonial-text">Their wastewater reuse model is a game changer for sustainable land restoration across rural areas.</div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-text">
+        Their wastewater reuse model is a game changer for sustainable land restoration across rural areas.
+      </div>
       <div class="testimonial-author">
-        <div class="author-avatar"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvDIa7GxgM2pg4zXtos4jV3Rh51P9OlLTAJg&s" alt="Ravi Verma"></div>
+        <div class="author-avatar">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvDIa7GxgM2pg4zXtos4jV3Rh51P9OlLTAJg&s" alt="Ravi Verma">
+        </div>
         <div>
           <div class="author-name">Ravi Verma</div>
           <div class="author-role">Environmentalist</div>
         </div>
       </div>
     </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-text">
+        GreenLoop is creating a real impact on the environment. Proud to be a part of this green revolution!
+      </div>
+      <div class="testimonial-author">
+        <div class="author-avatar">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNfTkosk_XISYGUe8YAUWMrv0kcP5a4YMcVQ&s" alt="Amit Sharma">
+        </div>
+        <div>
+          <div class="author-name">Amit Sharma</div>
+          <div class="author-role">Supporter</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-text">
+        I sponsored a tree and now I can see its growth updates. Amazing transparency and initiative!
+      </div>
+      <div class="testimonial-author">
+        <div class="author-avatar">
+          <img src="https://plus.unsplash.com/premium_photo-1687832254672-bf177d8819df?auto=format&fit=crop&w=300&q=60" alt="Neha Patel">
+        </div>
+        <div>
+          <div class="author-name">Neha Patel</div>
+          <div class="author-role">Tree Sponsor</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-text">
+        Their wastewater reuse model is a game changer for sustainable land restoration across rural areas.
+      </div>
+      <div class="testimonial-author">
+        <div class="author-avatar">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvDIa7GxgM2pg4zXtos4jV3Rh51P9OlLTAJg&s" alt="Ravi Verma">
+        </div>
+        <div>
+          <div class="author-name">Ravi Verma</div>
+          <div class="author-role">Environmentalist</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script>
+  $(document).ready(function(){
+    $('.testimonials-slider').slick({
+      infinite: true,
+      slidesToShow: 3,
+      slidesToScroll: 1,
+      autoplay: true,
+      autoplaySpeed: 2000,
+      arrows: false,
+      dots: true,
+      pauseOnHover: true,
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 2
+          }
+        },
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 1
+          }
+        }
+      ]
+    });
+  });
+</script>
 
 <!-- ── NEWSLETTER ── -->
 <div class="newsletter">
@@ -1248,5 +1405,6 @@
   const strip = document.querySelector('.stats-strip');
   if (strip) statsObs.observe(strip);
 </script>
+
 </body>
 </html>
