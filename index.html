@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenLoop Earth Initiative – Restoring Earth. Enriching Future.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #2e522c;
+    --green-mid: #2e512c;
+    --green-bright: #5b8a2e;
+    --green-light: #597f36;
+    --green-accent: #2e4f2b;
+    --white: #ffffff;
+    --off-white: #f7faf8;
+    --text-dark: #0f2a1a;
+    --text-mid: #3a5a47;
+    --text-light: #6a8a77;
+    --shadow: 0 8px 32px rgba(26,74,46,0.10);
+    --shadow-lg: 0 16px 48px rgba(26,74,46,0.16);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text-dark); overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e2f0e8;
+    padding: 5px 5%; display: flex; align-items: center; justify-content: space-between;
+    height: 75px; box-shadow: 0 2px 16px rgba(26,74,46,0.06);
+  }
+  .nav-logo { display: flex; align-items: center; }
+  .nav-logo img { height: 55px; width: auto; }
+  .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 14px; font-weight: 600; color: var(--text-mid); transition: color .2s; position: relative; }
+  .nav-links a:hover, .nav-links a.active { color: var(--green-dark); }
+  .nav-links a.active::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 2px; background: var(--green-bright); border-radius: 2px;
+  }
+  .nav-cta {
+    background: var(--green-dark); color: #fff !important;
+    padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--green-mid); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--green-dark); border-radius: 2px; transition: .3s; }
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; top: 68px;
+    background: #fff; z-index: 999; padding: 32px 5%; flex-direction: column;
+    border-top: 1px solid #e2f0e8; overflow-y: auto;height: fit-content;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 17px; font-weight: 500; text-align: center;color: var(--text-dark); padding: 16px 0; border-bottom: 1px solid #f0f5f2; display: block; }
+  .mobile-menu .nav-cta { margin-top: 20px; display: inline-block; text-align: center; border-radius: 10px; padding: 14px 20px; }
+
+  /* ── HERO ── */
+  .hero {
+    height: fit-content;
+    background: url(images/hero-bg.png);
+    background-position: right;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+    /* background: linear-gradient(135deg, #eaf6ef 0%, #d4edde 50%, #c8e6d4 100%); */
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 40px; padding: 60px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+  /* .hero::before {
+    content: ''; position: absolute; right: -120px; top: -120px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,170,107,.15) 0%, transparent 70%);
+    pointer-events: none;
+  } */
+  .hero-content { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.8); border: 1px solid #b8dfc8;
+    padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;
+    color: var(--green-mid); margin-bottom: 24px;
+  }
+  .hero-badge-dot { width: 8px; height: 8px; background: var(--green-bright); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+  .hero h1 {
+    font-size: 50px; font-weight: 900; line-height: 1.1;
+    color: var(--text-dark); margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--green-mid); }
+  .hero p { font-size: 16px; color: black; line-height: 1.7; max-width: 460px; margin-bottom: 36px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+  .btn-primary {
+    background: var(--green-dark); color: #fff;
+    padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 16px rgba(26,74,46,0.25);
+  }
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,74,46,0.3); }
+  .btn-outline {
+    background: transparent; color: var(--green-dark);
+    border: 2px solid var(--green-dark); padding: 12px 26px;
+    border-radius: 10px; font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 8px; transition: all .2s;
+  }
+  .btn-outline:hover { background: var(--green-dark); color: #fff; }
+  .hero-note { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .hero-note img { width: 20px; height: 20px; flex-shrink: 0; object-fit: contain; }
+  .hero-image { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; }
+  .hero-img {
+    width: 100%; max-width: 540px; aspect-ratio: 4/3;
+    border-radius: 24px; display: block;
+  }
+
+  @media(max-width:991px){
+    .hero{
+        background: #efffdf;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0;
+        text-align: center;
+    }
+    .hero-btns{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .hero-note{
+        align-items: center;
+        justify-content: center;
+    }
+  }
+  @media(max-width:600px){
+    .hero h1{
+        font-size: 40px;
+    }
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: #fff; padding: 28px 5%;
+    border-radius: 30px;
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    top: -50px;
+    box-shadow: 0 1px 5px gainsboro;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  }
+  .stat-item {
+    flex: 1; 
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 15px; border-radius: 12px;
+  }
+  .stat-icon-wrap {
+    width: 55px; height: 55px; border-radius: 50%;
+    background: #efffdf;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .stat-icon-wrap img { width: 35px; height: 35px; object-fit: contain; }
+  .stat-num {font-size: 30px; font-weight: 700; color: var(--text-dark); line-height: 1; }
+  .stat-label { font-size: 10px; color: var(--text-light); font-weight: 500; }
+
+  @media(max-width:600px){
+    .stats-strip{
+        flex-direction: column;
+        width: 80%;
+        gap: 25px;
+        justify-content: center;
+        align-items: center;
+    }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 60px 5%; }
+  .section-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--green-bright); font-weight: 700; margin-bottom: 10px; text-align: center; }
+  .section-title { font-size: 50px; font-weight: 700; text-align: center; color: var(--text-dark); margin-bottom: 14px; }
+  .divider { width: 56px; height: 3px; background: linear-gradient(90deg, var(--green-bright), var(--green-mid)); border-radius: 2px; margin: 16px auto 48px; }
+
+  /* ── HOW IT WORKS ── */
+  .how-works { padding-top: 0;}
+  .steps-flow {
+    display: flex; align-items: flex-start; justify-content: center;
+    flex-wrap: wrap; gap: 35px; max-width: 1100px; margin: 0 auto;
+  }
+  .step-item {
+    background: #efffdf;
+    border-radius: 10px;
+    height: 250px;
+    flex: 1; min-width: 150px; max-width: 200px;
+    justify-content: center;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 24px 16px; position: relative;
+    gap: 10px;
+  }
+  .step-item:not(:last-child)::after {
+    content: '→'; position: absolute; right: -30px; top: 28px;
+    font-size: 25px; color: var(--green-bright); font-weight: 900;
+  }
+  
+  .step-icon-img { width: 56px; height: 56px; object-fit: contain; margin: 0 auto 12px; }
+  .step-title { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+  .step-desc { font-size: small; line-height: 1.6; }
+
+  /* ── FOCUS AREAS ── */
+  #about{
+    padding-top: 0;
+  }
+  .focus-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center; gap: 05px;
+    flex-wrap: wrap; max-width: 1200px; margin: 0 auto;
+  }
+  .focus-card {
+    background: #efffdf;
+    border-radius: 16px; padding: 10px 20px; text-align: center;
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 250px;
+  }
+  .focus-icon-wrap {
+    width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .focus-icon-wrap img { width: auto; height: 70px; object-fit: contain; }
+  .focus-title { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+  .focus-desc { font-size: 13px; line-height: 1.6; }
+
+  /* ── PROJECTS ── */
+  .projects-section { background: #efffdf; }
+  .projects-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 36px; }
+  .projects-header .section-title { text-align: left; margin-bottom: 0; }
+  .btn-ghost {
+    background: transparent; color: var(--green-dark);
+    padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    transition: all .2s; cursor: pointer; white-space: nowrap;
+  }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px; max-width: 1200px; margin: 0 auto;
+  }
+  .project-card {
+    background: var(--white); border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .project-img { width: 100%; height: 180px; position: relative; background: #c8dfd0; overflow: hidden; }
+  .project-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .project-badge {
+    position: absolute; top: 12px; left: 12px;
+    padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .5px;
+  }
+  .badge-active { background: #d4f5e0; color: #1a6b3a; }
+  .project-body { padding: 20px; }
+  .project-title { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+  .project-loc { font-size: 13px; color: var(--text-light); display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+  .project-loc img { width: 14px; height: 14px; object-fit: contain; }
+  .project-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+  .pstat { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-mid); font-weight: 500; }
+  .pstat img { width: 16px; height: 16px; object-fit: contain; }
+
+  /* ── APP SECTION ── */
+  .app-section {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    padding: 60px 5%;
+  }
+  .app-content h2 {font-size: 35px; font-weight: 700; margin-bottom: 16px;}
+  .app-content p { font-size: 15px; line-height: 1.7; margin-bottom: 28px; }
+  .app-features { list-style: none; margin-bottom: 36px; display: flex; flex-direction: column; gap: 10px; }
+  .app-features li { display: flex; align-items: center; gap: 10px; font-size: 14px;}
+  .app-feature-check {
+    width: 22px; height: 22px; border: 1px solid var(--green-accent); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 12px; font-weight: 700; color: var(--green-dark);
+  }
+  .app-store-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .store-btn {
+    
+    display: inline-flex; align-items: center; gap: 8px; transition: background .2s;
+  }
+  .store-btn:hover { background: rgba(255,255,255,.2); }
+  .store-btn img { width: auto; height: 60px; object-fit: contain; }
+  .app-phones { display: flex; justify-content: center; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+  .app-phones img{
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+  }
+  /* .phone-mockup {
+     flex-shrink: 0;
+  } */
+  /* .phone-mockup.main { width: 140px; height: 280px; }
+  .phone-mockup.side { width: 110px; height: 220px; } */
+  /* .phone-mockup img { width: 100%; height: 300px; object-fit: contain; } */
+
+  /* ── IMPACT ── */
+  .impact-section{
+    padding: 60px 20px;
+    background: #ffffff;
+}
+
+.impact-wrapper{
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #f4f8ee;
+    border-radius: 22px;
+    padding: 35px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+}
+
+.impact-left{
+    flex: 1;
+}
+
+.impact-title{
+    text-align: center;
+    font-size: 35px;
+    font-weight: 700;
+    margin-bottom: 35px;
+}
+
+.impact-grid{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.impact-item{
+    text-align: center;
+    padding: 0 20px;
+    border-right: 1px solid #d9e3cf;
+}
+
+.impact-item:last-child{
+    border-right: none;
+}
+
+.impact-icon{
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.impact-icon img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.impact-number{
+    font-size: 30px;
+    font-weight: 700;
+    color: #1f1f1f;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.impact-text{
+    font-size: small;
+    line-height: 1.4;
+}
+
+.impact-image{
+    position: relative;
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.impact-image img{
+    width: 100%;
+    position: absolute;
+    top: -100px;
+    left: 0;
+    display: block;
+}
+
+/* responsive */
+
+@media(max-width: 1100px){
+
+    .impact-wrapper{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .impact-image{
+        display: none;
+        width: 220px;
+    }
+
+    .impact-grid{
+        grid-template-columns: repeat(2,1fr);
+        gap: 25px;
+    }
+
+    .impact-item{
+        border-right: none;
+        border-bottom: 1px solid #d9e3cf;
+        padding-bottom: 20px;
+    }
+}
+
+@media(max-width: 600px){
+
+    .impact-title{
+        font-size: 25px;
+    }
+
+    .impact-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .impact-number{
+        font-size: 25px;
+    }
+
+    .impact-wrapper{
+        padding: 30px 20px;
+    }
+}
+  /* ── GET INVOLVED ── */
+  .get-involved { background: #efffdf; }
+  .involved-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px; max-width: 1000px; margin: 0 auto;
+  }
+  .involved-card {border-radius: 16px; padding: 10px;display: flex;justify-content: center;
+    align-items: center;flex-direction: row; transition: all .25s;gap: 10px;width: 250px; }
+  .involved-icon-wrap { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .involved-icon-wrap img { width: 40px; height: 40px; object-fit: contain; }
+  .involved-title { font-size: 17px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+  .involved-desc { font-size: small; line-height: 1.6; margin-bottom: 16px; }
+  .involved-link { font-size: 13px; font-weight: 700; color: var(--green-mid); display: inline-flex; align-items: center; gap: 4px; }
+  .involved-link:hover { color: var(--green-dark); }
+   @media(max-width:768px){
+    .involved-grid{
+        justify-items: center;
+        align-items: center;
+    }
+
+   }
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--off-white); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px; max-width: 1000px; margin: 0 auto;
+  }
+  .testimonial-card { background: #fff; border-radius: 16px; padding: 28px; box-shadow: var(--shadow); position: relative; }
+  .testimonial-card::before {
+    content: '"'; font-family: 'Playfair Display', serif;
+    font-size: 72px; color: var(--green-light); line-height: 1;
+    position: absolute; top: 12px; left: 20px; pointer-events: none;
+  }
+  .testimonial-text { font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-bottom: 20px; padding-top: 24px; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--green-light); flex-shrink: 0; }
+  .author-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .author-name { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+  .author-role { font-size: 12px; color: var(--text-light); }
+
+  /* ── NEWSLETTER ── */
+  .newsletter{
+    padding: 40px 5%;
+    background: #ffffff;
+}
+
+.newsletter-inner{
+    max-width: 1100px;
+    margin: auto;
+    background: #eef3e7;
+    border-radius: 18px;
+    padding: 28px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* LEFT IMAGE */
+.newsletter-image{
+    width: 120px;
+    height: 90px;
+    flex-shrink: 0;
+}
+
+.newsletter-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* TEXT */
+.newsletter-content{
+    flex: 1;
+    min-width: 260px;
+}
+
+.newsletter-content h2{
+    font-size: 30px;
+    font-weight: 700;
+    color: #1f1f1f;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.newsletter-content p{
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+    max-width: 420px;
+}
+
+/* FORM */
+.newsletter-form{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.newsletter-form input{
+    width: 260px;
+    height: 50px;
+    border: none;
+    outline: none;
+    background: #fff;
+    border-radius: 8px;
+    padding: 0 18px;
+    font-size: 14px;
+    color: #333;
+}
+
+.newsletter-form input::placeholder{
+    color: #999;
+}
+
+.newsletter-form button{
+    height: 50px;
+    padding: 0 34px;
+    border: none;
+    border-radius: 8px;
+    background: #4b8f2c;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.newsletter-form button:hover{
+    background: #3f7a25;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px){
+
+    .newsletter-inner{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .newsletter-content p{
+        margin: auto;
+    }
+
+    .newsletter-form{
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px){
+
+    .newsletter-form{
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .newsletter-form input{
+        width: 100%;
+    }
+
+    .newsletter-form button{
+        width: 100%;
+    }
+
+    .newsletter-content h2{
+        font-size: 24px;
+    }
+}
+  /* ── FOOTER ── */
+  footer { background: var(--text-dark); padding: 60px 5% 30px; color: white; }
+  .footer-top {
+    display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 40px;
+    padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .footer-logo { margin-bottom: 14px; }
+  .footer-logo img { height: 80px; width: auto; filter: brightness(100);}
+  .footer-tagline { font-size: 12px; color:  margin-bottom: 14px; font-style: italic; }
+  .footer-brand-desc { font-size: 13px; line-height: 1.7; margin-bottom: 20px; }
+  .social-links { display: flex; gap: 10px; }
+  .social-links a {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s; overflow: hidden;
+  }
+  .social-links a:hover { background: var(--green-mid); }
+  .social-links a img { width: 18px; height: 18px; object-fit: contain; }
+  .footer-col h4 { color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 18px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { font-size: 13px; transition: color .2s; }
+  .footer-contact { display: flex; flex-direction: column; gap: 14px; }
+  .footer-contact-item { display: flex; gap: 10px; font-size: 13px; align-items: flex-start; }
+  .footer-contact-item img { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; margin-top: 2px; }
+  .footer-bottom {
+    padding-top: 28px; display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 12px; color: }
+  .footer-bottom-links { display: flex; gap: 20px; }
+  .footer-bottom-links a { font-size: 12px; transition: color .2s; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 820px) {
+    
+    .hero-image { order: -1; }
+    .hero-img { max-width: 100%; }
+    .app-section { grid-template-columns: 1fr; }
+    .app-content{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+    .app-phones { display: none; }
+    .projects-header { flex-direction: column; align-items: flex-start; }
+    .step-item:not(:last-child)::after { display: none; }
+    .section-title{
+        font-size: 40px;
+    }
+  }
+  @media (max-width: 540px) {
+    /* .hero h1 { font-size: 32px; } */
+    .hero-btns { flex-direction: column; }
+    .hero-btns a { justify-content: center; }
+    .footer-top { grid-template-columns: 1fr; }
+    .stat-item { min-width: 130px; }
+    
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="images/logo.png" alt="GreenLoop Earth Initiative">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#solutions">Our Solutions</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#involved">Get Involved</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+    <li><a href="#" class="nav-cta">Donate Now →</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#about" onclick="toggleMenu()">About Us</a>
+  <a href="#solutions" onclick="toggleMenu()">Our Solutions</a>
+  <a href="#projects" onclick="toggleMenu()">Projects</a>
+  <a href="#impact" onclick="toggleMenu()">Impact</a>
+  <a href="#involved" onclick="toggleMenu()">Get Involved</a>
+  <a href="#contact" onclick="toggleMenu()">Contact Us</a>
+  <a href="#" class="nav-cta" onclick="toggleMenu()">Donate Now →</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Greener Today,<br><span>Better Tomorrow</span></h1>
+    <p>GreenLoop Earth Initiative is committed to restoring our planet through tree plantation, wastewater reuse, and community-driven environmental solutions.</p>
+    <div class="hero-btns">
+      <a href="#involved" class="btn-primary">Join the Movement</a>
+      <a href="#about" class="btn-outline">Learn More →</a>
+    </div>
+    <div class="hero-note">
+      <img src="https://img.icons8.com/?size=100&id=u0SY0MTCR8BK&format=png&color=000000" alt="">
+      Together, we can create a sustainable future for generations.
+    </div>
+  </div>
+  <div class="hero-image">
+    <!-- <img src="" alt="GreenLoop Hero" class="hero-img"> -->
+  </div>
+</section>
+
+<!-- ── STATS STRIP ── -->
+<div class="stats-strip">
+  <div class="stat-item fade-up">
+    <div class="stat-icon-wrap"><img src="https://img.icons8.com/?size=100&id=03OiiOBEWWSM&format=png&color=000000" alt="Trees"></div>
+    <div>
+      <div class="stat-num">12,540+</div>
+      <div class="stat-label">Trees Planted</div>
+    </div>
+  </div>
+  <div class="stat-item fade-up" style="transition-delay:.08s">
+    <div class="stat-icon-wrap"><img src="https://img.icons8.com/?size=100&id=4iKImf8GW8Sy&format=png&color=000000" alt="Water"></div>
+    <div>
+      <div class="stat-num">8.2M+</div>
+      <div class="stat-label">Liters Water Reused</div>
+    </div>
+  </div>
+  <div class="stat-item fade-up" style="transition-delay:.16s">
+    <div class="stat-icon-wrap"><img src="https://img.icons8.com/?size=100&id=20875&format=png&color=000000" alt="Acres"></div>
+    <div>
+      <div class="stat-num">1,250+</div>
+      <div class="stat-label">Acres Restored</div>
+    </div>
+  </div>
+  <div class="stat-item fade-up" style="transition-delay:.24s">
+    <div class="stat-icon-wrap"><img src="https://img.icons8.com/?size=100&id=11220&format=png&color=5b8a2e" alt="Supporters"></div>
+    <div>
+      <div class="stat-num">3,450+</div>
+      <div class="stat-label">Active Supporters</div>
+    </div>
+  </div>
+  <div class="stat-item fade-up" style="transition-delay:.32s">
+    <div class="stat-icon-wrap"><img src="https://img.icons8.com/?size=100&id=63766&format=png&color=000000" alt="CO2"></div>
+    <div>
+      <div class="stat-num">2,780+</div>
+      <div class="stat-label">Tons CO₂ Impacted</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how-works" id="solutions">
+  <h2 class="section-title">How GreenLoop Works</h2>
+  <div class="divider"></div>
+  <div class="steps-flow">
+    <div class="step-item fade-up">
+      <img src="https://img.icons8.com/?size=100&id=ErR2tuOLRaTc&format=png&color=000000" alt="Wastewater Reuse" class="step-icon-img">
+      <div class="step-title">1. Wastewater Reuse</div>
+      <div class="step-desc">Treating and reusing wastewater for irrigation and conservation.</div>
+    </div>
+    <div class="step-item fade-up" style="transition-delay:.1s">
+      <img src="https://img.icons8.com/?size=100&id=HfDGGtOKCv0x&format=png&color=000000" alt="Tree Plantation" class="step-icon-img">
+      <div class="step-title">2. Tree Plantation</div>
+      <div class="step-desc">Planting native trees to restore green cover and capture carbon.</div>
+    </div>
+    <div class="step-item fade-up" style="transition-delay:.2s">
+      <img src="https://img.icons8.com/?size=100&id=11220&format=png&color=5b8a2e" alt="Community Involvement" class="step-icon-img">
+      <div class="step-title">3. Community Involvement</div>
+      <div class="step-desc">Engaging communities for long-term care and green jobs.</div>
+    </div>
+    <div class="step-item fade-up" style="transition-delay:.3s">
+      <img src="https://img.icons8.com/?size=100&id=IkZjROB0pmiR&format=png&color=000000" alt="Land Restoration" class="step-icon-img">
+      <div class="step-title">4. Land Restoration</div>
+      <div class="step-desc">Reviving degraded land and improving soil health &amp; biodiversity.</div>
+    </div>
+    <div class="step-item fade-up" style="transition-delay:.4s">
+      <img src="https://img.icons8.com/?size=100&id=63766&format=png&color=000000" alt="Sustainable Future" class="step-icon-img">
+      <div class="step-title">5. Sustainable Future</div>
+      <div class="step-desc">Creating a healthier planet for future generations.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOCUS AREAS ── -->
+<section id="about">
+  <h2 class="section-title">Our Focus Areas</h2>
+  <div class="divider"></div>
+  <div class="focus-grid">
+    <div class="focus-card fade-up">
+      <div class="focus-icon-wrap"><img src="https://img.icons8.com/?size=100&id=JkMPhlUr4eQR&format=png&color=000000" alt="Wastewater Reuse"></div>
+      <div class="focus-title">Wastewater Reuse</div>
+      <div class="focus-desc">Smart solutions for water conservation and reuse to fight scarcity.</div>
+    </div>
+    <div class="focus-card fade-up" style="transition-delay:.07s">
+      <div class="focus-icon-wrap"><img src="https://img.icons8.com/?size=100&id=R6jPtgtLClEz&format=png&color=000000" alt="Tree Plantation"></div>
+      <div class="focus-title">Tree Plantation</div>
+      <div class="focus-desc">Native trees for a greener and healthier earth with local species.</div>
+    </div>
+    <div class="focus-card fade-up" style="transition-delay:.14s">
+      <div class="focus-icon-wrap"><img src="https://img.icons8.com/external-flaticons-flat-flat-icons/64/external-family-babies-and-maternity-flaticons-flat-flat-icons.png" alt="Community Engagement"></div>
+      <div class="focus-title">Community Engagement</div>
+      <div class="focus-desc">Working together for long-term environmental impact.</div>
+    </div>
+    <div class="focus-card fade-up" style="transition-delay:.21s">
+      <div class="focus-icon-wrap"><img src="https://img.icons8.com/?size=512w&id=w_qRMJOKoZGs&format=png" alt="Land Restoration"></div>
+      <div class="focus-title">Land Restoration</div>
+      <div class="focus-desc">Reviving barren lands and improving biodiversity across regions.</div>
+    </div>
+    <div class="focus-card fade-up" style="transition-delay:.28s">
+      <div class="focus-icon-wrap"><img src="https://img.icons8.com/?size=100&id=bMylUSWbVIBr&format=png&color=000000" alt="Cattle Ecosystem"></div>
+      <div class="focus-title">Cattle Ecosystem</div>
+      <div class="focus-desc">Supporting rural livelihoods and organic ecosystem management.</div>
+    </div>
+    <div class="focus-card fade-up" style="transition-delay:.35s">
+      <div class="focus-icon-wrap"><img src="https://img.icons8.com/?size=100&id=DdIelA51ObFy&format=png&color=000000" alt="Donor Impact Tracking"></div>
+      <div class="focus-title">Donor &amp; Impact Tracking</div>
+      <div class="focus-desc">Transparent tracking of your contribution and real impact.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section class="projects-section" id="projects">
+  <div class="projects-header fade-up">
+    <h2 class="section-title">Our Projects</h2>
+    <a href="#" class="btn-ghost">View All Projects →</a>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card fade-up">
+      <div class="project-img">
+        <img src="https://www.mordeo.org/download/4998/" alt="Green Cover Village">
+        <span class="project-badge badge-active">Active</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Green Cover Village</div>
+        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Rajasthan, India</div>
+        <div class="project-stats">
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=lITa93ONeJR5&format=png&color=558027" alt="Trees"> 25,450+ Trees</div>
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=Jg1ZTm6e7riN&format=png&color=558027" alt="Acres"> 325+ Acres</div>
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=779&format=png&color=558027" alt="People"> 1,250+ People</div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card fade-up" style="transition-delay:.1s">
+      <div class="project-img">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGrN0yBvD9GizPCL07MnIW4a3a96NoPEkZvg&s" alt="Water Reuse Initiative">
+        <span class="project-badge badge-active">Active</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Water Reuse Initiative</div>
+        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Gujarat, India</div>
+        <div class="project-stats">
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=1946&format=png&color=558027" alt="Water"> 2.3M Liters</div>
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=779&format=png&color=558027" alt="Communities"> 18+ Communities</div>
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=Jg1ZTm6e7riN&format=png&color=558027" alt="Acres"> 120+ Acres</div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card fade-up" style="transition-delay:.2s">
+      <div class="project-img">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/District_karak_barren_land.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="Barren Land Revival">
+        <span class="project-badge badge-active">Active</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Barren Land Revival</div>
+        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Maharashtra, India</div>
+        <div class="project-stats">
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=lITa93ONeJR5&format=png&color=558027" alt="Trees"> 10,500+ Trees</div>
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=Jg1ZTm6e7riN&format=png&color=558027" alt="Acres"> 260+ Acres</div>
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=779&format=png&color=558027" alt="CO2"> 1,240+ Tons CO₂</div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card fade-up" style="transition-delay:.3s">
+      <div class="project-img">
+        <img src="https://www.openaccessgovernment.org/wp-content/uploads/2020/09/dreamstime_l_106996102.jpg" alt="GreenLoop Cattle & Forest">
+        <span class="project-badge badge-active">Active</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">GreenLoop Cattle &amp; Forest</div>
+        <div class="project-loc"><img src="https://img.icons8.com/?size=100&id=3723&format=png&color=558027" alt="Location"> Madhya Pradesh, India</div>
+        <div class="project-stats">
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=lITa93ONeJR5&format=png&color=558027" alt="Trees"> 12,000+ Trees</div>
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=779&format=png&color=558027" alt="Families"> 320+ Families</div>
+          <div class="pstat"><img src="https://img.icons8.com/?size=100&id=Jg1ZTm6e7riN&format=png&color=558027" alt="Acres"> 300+ Acres</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── APP SECTION ── -->
+<section class="app-section">
+  <div class="app-content fade-up">
+    <h2>Mobile App for Plant Owners</h2>
+    <p>Track your planted trees in real time through our mobile app. Get live updates, growth reports, and see your environmental impact at a glance.</p>
+    <ul class="app-features">
+      <li><span class="app-feature-check">✓</span> Live images of your plant</li>
+      <li><span class="app-feature-check">✓</span> Growth updates &amp; reports</li>
+      <li><span class="app-feature-check">✓</span> Location &amp; survival tracking</li>
+      <li><span class="app-feature-check">✓</span> Impact summary dashboard</li>
+    </ul>
+    <div class="app-store-btns">
+      <a href="#" class="store-btn"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSADMTEo4YEurEn-gXFBOfumKYAJMviq-T9ww&s" alt="App Store"></a>
+      <a href="#" class="store-btn"><img src="https://w7.pngwing.com/pngs/314/368/png-transparent-itunes-app-store-apple-logo-apple-text-rectangle-logo.png" alt="Google Play"></a>
+    </div>
+  </div>
+  <div class="app-phones fade-up">
+    <img src="images/mobile-mockups.png" alt="">
+    <!-- <div class="phone-mockup side"><img src="" alt="App screen 1"></div>
+    <div class="phone-mockup main"><img src="" alt="App screen 2"></div>
+    <div class="phone-mockup side"><img src="" alt="App screen 3"></div> -->
+  </div>
+</section>
+
+<!-- ── IMPACT ── -->
+<section class="impact-section">
+
+    <div class="impact-title">Our Impact So Far</div>
+
+    <div class="impact-wrapper">
+
+        <div class="impact-left">
+
+            <div class="impact-grid">
+
+                <div class="impact-item">
+                    <div class="impact-icon">
+                        <img src="https://img.icons8.com/?size=100&id=mdCcjlUKjhoF&format=png&color=000000" alt="">
+                    </div>
+                    <div class="impact-number">12,540+</div>
+                    <div class="impact-text">Trees Planted</div>
+                </div>
+
+                <div class="impact-item">
+                    <div class="impact-icon">
+                        <img src="https://img.icons8.com/?size=100&id=MhkU1HOeZffe&format=png&color=000000" alt="">
+                    </div>
+                    <div class="impact-number">8.2M+</div>
+                    <div class="impact-text">Liters Water Reused</div>
+                </div>
+
+                <div class="impact-item">
+                    <div class="impact-icon">
+                        <img src="https://img.icons8.com/?size=80&id=1UgG3olX7CyH&format=png" alt="">
+                    </div>
+                    <div class="impact-number">1,250+</div>
+                    <div class="impact-text">Acres Restored</div>
+                </div>
+
+                <div class="impact-item">
+                    <div class="impact-icon">
+                        <img src="https://img.icons8.com/?size=512w&id=ybTMXclwjSGB&format=png" alt="">
+                    </div>
+                    <div class="impact-number">3,450+</div>
+                    <div class="impact-text">Active Supporters</div>
+                </div>
+
+                <div class="impact-item">
+                    <div class="impact-icon">
+                        <img src="https://img.icons8.com/?size=512w&id=w_qRMJOKoZGs&format=png" alt="">
+                    </div>
+                    <div class="impact-number">2,780+</div>
+                    <div class="impact-text">Tons CO₂ Impacted</div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="impact-image">
+            <img src="images/impact-right-img.png" alt="">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ── GET INVOLVED ── -->
+<section class="get-involved" id="involved">
+  <h2 class="section-title">Get Involved</h2>
+  <div class="divider"></div>
+  <div class="involved-grid">
+    <div class="involved-card fade-up">
+      <div class="involved-icon-wrap"><img src="https://img.icons8.com/?size=100&id=DdIelA51ObFy&format=png&color=000000" alt="Donate"></div>
+      <div>
+      <div class="involved-title">Donate</div>
+      <div class="involved-desc">Support our mission financially and make a real difference for the planet.</div>
+      <a href="#" class="involved-link">Donate Now →</a>
+      </div>
+    </div>
+    <div class="involved-card fade-up" style="transition-delay:.1s">
+      <div class="involved-icon-wrap"><img src="https://img.icons8.com/?size=100&id=R6jPtgtLClEz&format=png&color=000000" alt="Plant a Tree"></div>
+      <div>
+      <div class="involved-title">Plant a Tree</div>
+      <div class="involved-desc">Sponsor a tree and be a part of our green journey across India.</div>
+      <a href="#" class="involved-link">Sponsor Now →</a>
+      </div>
+    </div>
+    <div class="involved-card fade-up" style="transition-delay:.2s">
+      <div class="involved-icon-wrap"><img src="https://img.icons8.com/external-flaticons-flat-flat-icons/64/external-family-babies-and-maternity-flaticons-flat-flat-icons.png" alt="Volunteer"></div>
+      <div>
+      <div class="involved-title">Volunteer</div>
+      <div class="involved-desc">Join our community and contribute your time and skills.</div>
+      <a href="#" class="involved-link">Join Us →</a>
+      </div>
+    </div>
+    <div class="involved-card fade-up" style="transition-delay:.3s">
+      <div class="involved-icon-wrap"><img src="https://img.icons8.com/?size=512w&id=ybTMXclwjSGB&format=png" alt="Partner With Us"></div>
+      <div>
+      <div class="involved-title">Partner With Us</div>
+      <div class="involved-desc">Collaborate for a greener and more sustainable future together.</div>
+      <a href="#" class="involved-link">Partner Now →</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials">
+  <h2 class="section-title">What People Say</h2>
+  <div class="divider"></div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up">
+      <div class="testimonial-text">GreenLoop is creating a real impact on the environment. Proud to be a part of this green revolution!</div>
+      <div class="testimonial-author">
+        <div class="author-avatar"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNfTkosk_XISYGUe8YAUWMrv0kcP5a4YMcVQ&s" alt="Amit Sharma"></div>
+        <div>
+          <div class="author-name">Amit Sharma</div>
+          <div class="author-role">Supporter</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up" style="transition-delay:.12s">
+      <div class="testimonial-text">I sponsored a tree and now I can see its growth updates. Amazing transparency and initiative!</div>
+      <div class="testimonial-author">
+        <div class="author-avatar"><img src="https://plus.unsplash.com/premium_photo-1687832254672-bf177d8819df?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZmVtYWxlJTIwZmFjZXxlbnwwfHwwfHx8MA%3D%3D" alt="Neha Patel"></div>
+        <div>
+          <div class="author-name">Neha Patel</div>
+          <div class="author-role">Tree Sponsor</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up" style="transition-delay:.24s">
+      <div class="testimonial-text">Their wastewater reuse model is a game changer for sustainable land restoration across rural areas.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvDIa7GxgM2pg4zXtos4jV3Rh51P9OlLTAJg&s" alt="Ravi Verma"></div>
+        <div>
+          <div class="author-name">Ravi Verma</div>
+          <div class="author-role">Environmentalist</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<div class="newsletter">
+  <div class="newsletter-inner">
+
+    <!-- Left Image -->
+    <div class="newsletter-image">
+      <img 
+        src="https://img.icons8.com/?size=100&id=HfDGGtOKCv0x&format=png&color=000000" 
+        alt="Newsletter Icon"
+      >
+    </div>
+
+    <!-- Text -->
+    <div class="newsletter-content">
+      <h2>Stay Updated with Our Green Impact</h2>
+      <p>
+        Subscribe to get the latest updates on our
+        projects, stories and activities.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+      <input 
+        type="email" 
+        placeholder="Enter your email address" 
+        required 
+        id="newsletterEmail"
+      >
+      <button type="submit">Subscribe</button>
+    </form>
+
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer id="contact">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="images/logo.png" alt="GreenLoop Earth Initiative">
+      </div>
+      <div class="footer-tagline">Restoring Earth. Enriching Future.</div>
+      <div class="footer-brand-desc">We work towards a sustainable planet through innovation, community, and green solutions.</div>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><img src="https://img.icons8.com/?size=100&id=106163&format=png&color=FFFFFF" alt="Facebook"></a>
+        <a href="#" aria-label="Twitter"><img src="https://img.icons8.com/windows/32/FFFFFF/pinterest-p.png" alt="Pinterest"></a>
+        <a href="#" aria-label="Instagram"><img src="https://img.icons8.com/?size=100&id=32309&format=png&color=FFFFFF" alt="Instagram"></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#solutions">Our Solutions</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#involved">Get Involved</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Solutions</h4>
+      <ul>
+        <li><a href="#">Wastewater Reuse</a></li>
+        <li><a href="#">Tree Plantation</a></li>
+        <li><a href="#">Land Restoration</a></li>
+        <li><a href="#">Community Engagement</a></li>
+        <li><a href="#">Cattle Ecosystem</a></li>
+        <li><a href="#">Impact Tracking</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <ul>
+        <li><a href="#">Donate</a></li>
+        <li><a href="#">Plant a Tree</a></li>
+        <li><a href="#">Volunteer</a></li>
+        <li><a href="#">Partner With Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="footer-contact">
+        <div class="footer-contact-item">
+          <img src="https://img.icons8.com/?size=100&id=7880&format=png&color=FFFFFF" alt="Address">
+          123 GreenLoop Street, New Delhi, India – 110001
+        </div>
+        <div class="footer-contact-item">
+          <img src="https://img.icons8.com/?size=512w&id=9730&format=png&color=FFFFFF" alt="Phone">
+          +91 12345 67890
+        </div>
+        <div class="footer-contact-item">
+          <img src="https://img.icons8.com/?size=512w&id=12623&format=png&color=FFFFFF" alt="Email">
+          info@greenloopearth.org
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 GreenLoop Earth Initiative. All Rights Reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id], footer[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+    document.getElementById('navbar').style.boxShadow =
+      window.scrollY > 10 ? '0 2px 24px rgba(26,74,46,0.14)' : '0 2px 16px rgba(26,74,46,0.06)';
+  });
+
+  // Newsletter submit
+  function handleSubscribe(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = '✓ Subscribed!';
+    btn.style.background = '#fff';
+    btn.style.color = 'var(--green-dark)';
+    document.getElementById('newsletterEmail').value = '';
+    setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; btn.style.color = ''; }, 3000);
+  }
+
+  // Animated counters
+  function animateCounters() {
+    document.querySelectorAll('.stat-num, .impact-num').forEach(el => {
+      const text = el.textContent;
+      const num = parseFloat(text.replace(/[^0-9.]/g, ''));
+      const suffix = text.replace(/[0-9.,]/g, '');
+      let start = 0;
+      const step = (ts) => {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / 1800, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = (num < 100 ? (ease * num).toFixed(1) : Math.floor(ease * num).toLocaleString()) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCounters(); statsObs.disconnect(); } });
+  }, { threshold: 0.3 });
+  const strip = document.querySelector('.stats-strip');
+  if (strip) statsObs.observe(strip);
+</script>
+</body>
+</html>
